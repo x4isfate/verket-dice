@@ -1,0 +1,223 @@
+{
+  "_note": "Bundled skins. Colours and ids follow verket-club (checked against site 3.2.1 on 2026-12-27); the site answers GET /dice with owned/worn, the look lives here. Art: tools/paint (numpy + Pillow), 8 face variants per skin, 256 px. Font: Unbounded (OFL), digits only.",
+  "dice": [
+    {
+      "id": "d-hull",
+      "name": {
+        "ru": "Обшивка",
+        "en": "Hull",
+        "de": "Außenhülle"
+      },
+      "colors": {
+        "light": "#e9ebf2",
+        "dark": "#5b6070",
+        "number": "#14161c"
+      },
+      "material": "plastic",
+      "pattern": "hull",
+      "look": {
+        "material": "plastic",
+        "edge": "#8a909e",
+        "outline": "none",
+        "variants": 8,
+        "glow": false,
+        "shapes": true,
+        "twenty": "hull"
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/d-hull/d20/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/d-hull/d20/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/d-hull/preview.webp"
+    },
+    {
+      "id": "d-scale",
+      "name": {
+        "ru": "Чешуя",
+        "en": "Scales",
+        "de": "Schuppen"
+      },
+      "colors": {
+        "light": "#9db4f2",
+        "dark": "#2a4fc4",
+        "number": "#ffffff"
+      },
+      "material": "metal",
+      "pattern": "scale",
+      "look": {
+        "material": "metal",
+        "edge": "#1b3796",
+        "outline": "#0a1440",
+        "variants": 8,
+        "glow": false,
+        "twenty": "scale"
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/d-scale/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/d-scale/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/d-scale/preview.webp"
+    },
+    {
+      "id": "r-dragon",
+      "name": {
+        "ru": "Дракон",
+        "en": "Dragon",
+        "de": "Drache"
+      },
+      "colors": {
+        "light": "#f3d68a",
+        "dark": "#7a4a16",
+        "number": "#1d1206"
+      },
+      "material": "metal",
+      "pattern": "scale",
+      "look": {
+        "material": "metal",
+        "edge": "#b8862f",
+        "outline": "none",
+        "variants": 8,
+        "glow": false,
+        "shapes": true
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/r-dragon/d20/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/r-dragon/d20/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/r-dragon/preview.webp"
+    },
+    {
+      "id": "d-midnight",
+      "name": {
+        "ru": "Полночь",
+        "en": "Midnight",
+        "de": "Mitternacht"
+      },
+      "colors": {
+        "light": "#3d4f92",
+        "dark": "#0b1027",
+        "number": "#ffc46b"
+      },
+      "material": "plastic",
+      "pattern": "stars",
+      "look": {
+        "material": "plastic",
+        "edge": "#0b1027",
+        "outline": "none",
+        "variants": 8,
+        "glow": true,
+        "emissive": "#ffc46b",
+        "emissiveIntensity": 0.8,
+        "twenty": "midnight"
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/d-midnight/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/d-midnight/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/d-midnight/preview.webp"
+    },
+    {
+      "id": "d-obsidian",
+      "name": {
+        "ru": "Обсидиан",
+        "en": "Obsidian",
+        "de": "Obsidian"
+      },
+      "colors": {
+        "light": "#4c4650",
+        "dark": "#0b090d",
+        "number": "#ff8a3c"
+      },
+      "material": "plastic",
+      "pattern": "specks",
+      "look": {
+        "material": "plastic",
+        "edge": "#141118",
+        "outline": "none",
+        "variants": 8,
+        "glow": true,
+        "emissive": "#ff9a50",
+        "emissiveIntensity": 0.9,
+        "twenty": "obsidian"
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/d-obsidian/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/d-obsidian/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/d-obsidian/preview.webp"
+    },
+    {
+      "id": "d-ice",
+      "name": {
+        "ru": "Лёд",
+        "en": "Ice",
+        "de": "Eis"
+      },
+      "colors": {
+        "light": "#9fc4ee",
+        "dark": "#16264f",
+        "number": "#e8f3ff"
+      },
+      "material": "glass",
+      "pattern": "cracks",
+      "look": {
+        "material": "glass",
+        "edge": "#a9d3f0",
+        "outline": "#16264f",
+        "variants": 8,
+        "glow": true,
+        "emissive": "#6ebeff",
+        "emissiveIntensity": 1.0,
+        "twenty": "ice"
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/d-ice/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/d-ice/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/d-ice/preview.webp"
+    },
+    {
+      "id": "d-lava",
+      "name": {
+        "ru": "Лава",
+        "en": "Lava",
+        "de": "Lava"
+      },
+      "colors": {
+        "light": "#ff9a4d",
+        "dark": "#5a0f0a",
+        "number": "#fff1dc"
+      },
+      "material": "stone",
+      "pattern": "cracks",
+      "look": {
+        "material": "stone",
+        "edge": "#2a120c",
+        "outline": "none",
+        "variants": 8,
+        "glow": true,
+        "emissive": "#ffd6a8",
+        "emissiveIntensity": 1.0
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/d-lava/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/d-lava/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/d-lava/preview.webp"
+    }
+  ]
+}

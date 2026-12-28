@@ -1,0 +1,61 @@
+{
+  "VERKET_DICE": {
+    "Panel": {
+      "Title": "Verket dice",
+      "Open": "Open",
+      "Hint": "Link your Verket account and wear a die from the site.",
+      "LinkHint": "On the site, open Settings, the Foundry integration tab, and press Get code. The code works for 10 minutes.",
+      "Link": "Link",
+      "Unlink": "Unlink",
+      "Refresh": "Refresh",
+      "LinkedAs": "Verket account: {nick}",
+      "Wear": "Wear",
+      "Worn": "Worn",
+      "WornNow": "Now wearing {name}",
+      "Empty": "No dice yet.",
+      "NoDsn": "Dice So Nice is off: the die is saved, but there are no 3D dice on the table.",
+      "SiteNoDice": "The site does not serve the dice list at this path. Check “Dice list path” in the module settings.",
+      "TestMode": "Test mode is on: the GM unlocked every bundled die.",
+      "Locked": "not on Verket",
+      "SiteWorn": "worn on the site",
+      "Stale": "The site did not answer just now; the list is from its last answer.",
+      "Twenty": "Natural 20",
+      "TwentyOn": "Natural 20: on",
+      "TwentyOff": "Natural 20: off",
+      "TwentyHint": "The die answers a 20 on a d20 in its own way. Everyone at the table with Dice So Nice effects on sees it.",
+      "TwentyOwned": "has a Natural 20",
+      "TwentyNowOn": "Natural 20 is on: the die will answer a 20.",
+      "TwentyNowOff": "Natural 20 is off: a 20 rolls as usual."
+    },
+    "Settings": {
+      "ApiUrl": {
+        "Name": "Verket API address",
+        "Hint": "Usually leave as is."
+      },
+      "DicePath": {
+        "Name": "Dice list path",
+        "Hint": "Path inside the API that lists the member's dice. Default: dice."
+      },
+      "TestCatalog": {
+        "Name": "Test mode",
+        "Hint": "Every bundled die is available to everyone, even without a Verket account. For testing."
+      }
+    },
+    "Error": {
+      "NoKey": "No Verket account linked.",
+      "Network": "Could not reach Verket.",
+      "BadCode": "The code is wrong, used or older than 10 minutes.",
+      "KeyDropped": "The key no longer works: the app was disconnected on the site. The die is off, link the account again.",
+      "TooMany": "Too many requests. Try again in {s} s.",
+      "NotOwned": "The site did not confirm this die is yours.",
+      "NoDsn": "Dice So Nice is not active.",
+      "TooManyKeys": "The site already has 10 keys for you. Disconnect an old app on the “Foundry integration” tab and get a new code.",
+      "Unavailable": "Verket is unavailable right now. The list is from its last answer, try again later.",
+      "NothingWorn": "No Verket die is worn right now.",
+      "NoTwenty": "The site did not confirm the Natural 20 of this die."
+    },
+    "Twenty": {
+      "Sfx": "Verket: Natural 20"
+    }
+  }
+}

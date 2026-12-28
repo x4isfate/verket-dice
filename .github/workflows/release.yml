@@ -1,0 +1,66 @@
+name: Release
+
+# Builds verket-dice.zip and attaches it with module.json to a GitHub release.
+# Runs when a v* tag is pushed, or when module.json changes on a branch and its
+# version has no release yet (the tag is then created from that commit).
+
+on:
+  push:
+    tags: ["v*"]
+    branches: ["**"]
+    paths: ["module.json", ".github/workflows/release.yml"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. v0.4.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.sha }}
+
+      - name: Resolve tag
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then TAG="${{ github.ref_name }}";
+          elif [ -n "${{ github.event.inputs.tag }}" ]; then TAG="${{ github.event.inputs.tag }}";
+          else TAG="v$(jq -r .version module.json)"; fi
+          echo "name=$TAG" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.ref_type }}" = "branch" ] && gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check module.json
+        if: steps.tag.outputs.skip != 'true'
+        env:
+          TAG_NAME: ${{ steps.tag.outputs.name }}
+        run: |
+          VERSION=$(jq -r .version module.json)
+          test "v$VERSION" = "$TAG_NAME" || { echo "module.json version $VERSION does not match tag $TAG_NAME"; exit 1; }
+          jq -e --arg u "https://github.com/${{ github.repository }}/releases/download/$TAG_NAME/verket-dice.zip" '.download == $u' module.json
+          jq -e --arg u "https://github.com/${{ github.repository }}/releases/latest/download/module.json" '.manifest == $u' module.json
+          for f in lang/*.json data/catalog.json; do jq empty "$f"; done
+          for f in scripts/*.js; do node --check "$f"; done
+
+      - name: Zip the module
+        if: steps.tag.outputs.skip != 'true'
+        run: zip -r verket-dice.zip module.json README.md LICENSE assets/ data/ fonts/ lang/ scripts/ styles/
+
+      - name: Publish release
+        if: steps.tag.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ steps.tag.outputs.name }}
+        run: |
+          gh release view "$TAG_NAME" >/dev/null 2>&1 || gh release create "$TAG_NAME" --target "${{ github.sha }}" --title "$TAG_NAME" --notes "Verket dice skins for Dice So Nice. Manifest: https://github.com/${{ github.repository }}/releases/latest/download/module.json"
+          gh release upload "$TAG_NAME" verket-dice.zip module.json --clobber

@@ -218,6 +218,38 @@
         "default": "modules/verket-dice/assets/skins/d-lava/bump-0.webp"
       },
       "preview": "modules/verket-dice/assets/skins/d-lava/preview.webp"
+    },
+    {
+      "id": "d-lot",
+      "name": {
+        "ru": "Жребий",
+        "en": "Lot",
+        "de": "Los"
+      },
+      "colors": {
+        "light": "#8b909e",
+        "dark": "#14161c",
+        "number": "#6f93ff"
+      },
+      "material": "plastic",
+      "pattern": "plain",
+      "look": {
+        "material": "plastic",
+        "edge": "#3d4660",
+        "outline": "#0b1233",
+        "number": "#e6ebff",
+        "variants": 8,
+        "glow": false,
+        "shapes": true,
+        "perFace": true
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/d-lot/d20/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/d-lot/d20/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/d-lot/preview.webp"
     }
   ]
 }

@@ -34,6 +34,9 @@ function pickLook(raw) {
     variants,
     glow: raw.glow === true,
     shapes: raw.shapes === true,
+    perFace: raw.perFace === true,
+    // number colour of the bundled art, when it differs from the site's palette
+    number: hex(raw.number, null),
     twenty: EFFECTS.includes(raw.twenty) ? raw.twenty : null,
     emissive: hex(raw.emissive, null),
     emissiveIntensity: Number.isFinite(intensity) ? Math.max(0, Math.min(3, intensity)) : 1

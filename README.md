@@ -1,12 +1,14 @@
-# Verket: Dice Skins (verket-dice) 0.4.0
+# Verket: Dice Skins (verket-dice) 0.5.0
 
 Add-on for **Dice So Nice** (required, 6.x) on Foundry VTT 13+ (written against the 14.370 API). Brings Verket dice skins into Foundry.
 
 ## Skins
-Seven skins, 8 face variants each (256 px WebP in `assets/skins/<id>/`): colour, bump (height) and, for the glowing ones, an emissive map.
+Eight skins. Most have 8 face variants (256 px WebP in `assets/skins/<id>/`): colour, bump (height) and, for the glowing ones, an emissive map.
 Hull and Dragon are painted per face shape (`assets/skins/<id>/<d20|d12|d10|d8|d6|d4|d2>/`, d100 uses d10): their seams and bones
 follow the real outline of the face and meet the neighbouring face across every edge. A shape gets at most one variant per face,
 so every face of a d6, d4 and d2 is different.
+Lot goes further: every face of every shape has a tile of its own (`look.perFace`), painted for that face's place on the
+die, so its orbits are whole circles around the die and run on across the edges.
 
 | id | name | material | glow |
 |---|---|---|---|
@@ -17,6 +19,10 @@ so every face of a d6, d4 and d2 is different.
 | d-obsidian | Обсидиан / Obsidian | plastic | embers, orange numbers |
 | d-ice | Лёд / Ice: the site's own art, downscaled from 512 px | glass | cracks, numbers |
 | d-lava | Лава / Lava | stone | cracks, numbers |
+| d-lot | Жребий / Lot: deep blue, thin orbits around the whole die, a small moon on each | plastic | — |
+
+Lot's numbers are light (`look.number`, #e6ebff, as in the site's pictures of the die), with a navy outline so they
+still read where the light hits a face. The site's `colors.number` for Lot (#6f93ff) stays in the catalog as it is.
 
 Numbers use **Unbounded** (SIL OFL 1.1, `fonts/OFL.txt`), cut to digits and renamed `VerketDice`.
 The code is under the MIT license (`LICENSE`); the font keeps its own OFL.
@@ -36,7 +42,7 @@ The art was painted and checked with tools that live outside this repository (th
 - Linking: one-time code from the site (Settings → Foundry integration) → `POST /api/v1/link` → key `vk_…`,
   kept in a **client** setting (not visible to other players or the GM). 409 `too_many_keys`: the member already has 10 keys.
 - `GET /me` for the member's nick.
-- `GET /dice?lang=ru|en|de` (since site 3.2.1): every die with `owned` and `twenty` true/false, the `worn` one and `wornTwenty` (3.2.14).
+- `GET /dice?lang=ru|en|de` (since site 3.2.1): every die with `owned` and `twenty` true/false, the `worn` one and `wornTwenty` (3.2.14). Since 3.2.17 the list always holds all eight dice; Lot (`d-lot`) never has a Twenty.
   Asked on world entry, on Refresh and right before wearing; never cached for good.
   401: the key is dead, the module forgets it, takes the skin off and asks to link again.
   429: waits `Retry-After`. 502 or no network: keeps the last answer.
@@ -54,7 +60,7 @@ A die with its Twenty answers a natural 20 on a d20 in its own way, as on the si
 | Ice | breaks into shards, a violet light shows inside, comes back together |
 | Obsidian | an eye opens on the face, the cracks in the stone flare up |
 
-Lava and Dragon have none, as on the site.
+Lava, Dragon and Lot have none, as on the site.
 
 - The site says per die whether the member owns its Twenty (`twenty`) and whether the worn die is worn with it (`wornTwenty`).
   Wearing a die turns its Twenty on if the member owns it; for the die worn on the site it follows `wornTwenty`.

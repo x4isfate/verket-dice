@@ -51,13 +51,16 @@ const SHAPE_OF = { d100: "d10" };
  * one variant per face of that shape.
  */
 export function faceArt(skin, type) {
-  const { variants, glow, shapes } = skin.look;
+  const { variants, glow, shapes, perFace } = skin.look;
   const n = DICE[type].labels.length;
   const off = SKINNED_TYPES.indexOf(type) * 3;
   const shape = SHAPE_OF[type] ?? type;
-  const count = shapes ? Math.min(variants, DICE[shape].labels.length) : variants;
-  const dir = shapes ? `${SKIN_DIR}/${skin.id}/${shape}` : `${SKIN_DIR}/${skin.id}`;
-  const pick = kind => Array.from({ length: n }, (_, i) => `${dir}/${kind}-${(i * 5 + off) % count}.webp`);
+  // perFace: one tile for each face of the shape, in the order of the labels, painted for
+  // that face's place on the die (Жребий: its orbits run on across the edges)
+  const count = perFace ? DICE[shape].labels.length : shapes ? Math.min(variants, DICE[shape].labels.length) : variants;
+  const dir = shapes || perFace ? `${SKIN_DIR}/${skin.id}/${shape}` : `${SKIN_DIR}/${skin.id}`;
+  const index = i => (perFace ? i % count : (i * 5 + off) % count);
+  const pick = kind => Array.from({ length: n }, (_, i) => `${dir}/${kind}-${index(i)}.webp`);
   const art = { labels: pick("face"), bumpMaps: pick("bump") };
   if (glow) art.emissiveMaps = pick("glow");
   return art;
@@ -150,7 +153,7 @@ export async function registerSkin(skin) {
     name,
     description: `Verket: ${skin.name}`,
     category: DSN_CATEGORY,
-    foreground: skin.colors.number,
+    foreground: look?.number ?? skin.colors.number,
     background: skin.colors.dark,
     outline: look ? look.outline : skin.colors.dark,
     edge: look?.edge ?? skin.colors.light,
@@ -209,7 +212,7 @@ export async function wearSkin(skin, user = game.user) {
     ...(appearance.global ?? {}),
     system: look ? systemName(skin) : "standard",
     colorset: name,
-    labelColor: skin.colors.number,
+    labelColor: look?.number ?? skin.colors.number,
     diceColor: skin.colors.dark,
     outlineColor: look ? look.outline : skin.colors.dark,
     edgeColor: look?.edge ?? skin.colors.light,

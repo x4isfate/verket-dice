@@ -1,8 +1,8 @@
 {
   "id": "verket-dice",
   "title": "Verket: Dice Skins",
-  "description": "Verket dice skins for Dice So Nice: seven skins with their own faces, bump and glow, Natural 20 effects, the Verket font, account linking and a site check that the die is yours.",
-  "version": "0.4.0",
+  "description": "Verket dice skins for Dice So Nice: eight skins with their own faces, bump and glow, Natural 20 effects, the Verket font, account linking and a site check that the die is yours.",
+  "version": "0.5.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14.370"
@@ -14,7 +14,7 @@
   ],
   "url": "https://github.com/x4isfate/verket-dice",
   "manifest": "https://github.com/x4isfate/verket-dice/releases/latest/download/module.json",
-  "download": "https://github.com/x4isfate/verket-dice/releases/download/v0.4.0/verket-dice.zip",
+  "download": "https://github.com/x4isfate/verket-dice/releases/download/v0.5.0/verket-dice.zip",
   "bugs": "https://github.com/x4isfate/verket-dice/issues",
   "esmodules": [
     "scripts/main.js"

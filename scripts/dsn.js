@@ -1,4 +1,5 @@
-import { MODULE_ID, DSN_CATEGORY, FONT_FAMILY, FONT_FILE, SKIN_DIR } from "./const.js";
+import { MODULE_ID, DSN_CATEGORY, FONT_FAMILY, FONT_FILE, PIXEL_FONT_FAMILY, PIXEL_FONT_FILE, SKIN_DIR } from "./const.js";
+import { registerPixel } from "./pixel.js";
 import { textureUrl, bumpUrl } from "./texture.js";
 import { normalizeSkin, catalogSkins } from "./catalog.js";
 import { SFX_ID, twentyClass } from "./twenty.js";
@@ -66,23 +67,30 @@ export function faceArt(skin, type) {
   return art;
 }
 
-/** Make the Verket font usable on canvas before DSN draws any label with it. */
-let fontReady = null;
-export function ensureFont() {
-  fontReady ??= (async () => {
+const FONT_FILES = { [FONT_FAMILY]: FONT_FILE, [PIXEL_FONT_FAMILY]: PIXEL_FONT_FILE };
+const OUR_FONTS = Object.keys(FONT_FILES);
+
+/** The font of a bundled look: the Verket font, or the square digits of the pixel dice. */
+export const fontOf = look => (look?.font === "pixel" ? PIXEL_FONT_FAMILY : FONT_FAMILY);
+
+/** Make a Verket font usable on canvas before DSN draws any label with it. */
+const fontReady = new Map();
+export function ensureFont(family = FONT_FAMILY) {
+  if (!FONT_FILES[family]) return Promise.resolve(false);
+  if (!fontReady.has(family)) fontReady.set(family, (async () => {
     try {
-      if (!document.fonts.check(`32px ${FONT_FAMILY}`, "0")) {
-        const face = new FontFace(FONT_FAMILY, `url(${foundry.utils.getRoute(FONT_FILE)})`);
+      if (!document.fonts.check(`32px ${family}`, "0")) {
+        const face = new FontFace(family, `url(${foundry.utils.getRoute(FONT_FILES[family])})`);
         document.fonts.add(await face.load());
       }
-      await document.fonts.load(`32px ${FONT_FAMILY}`, "0123456789");
+      await document.fonts.load(`32px ${family}`, "0123456789");
       return true;
     } catch (err) {
-      console.warn(`${MODULE_ID} | font`, err);
+      console.warn(`${MODULE_ID} | font ${family}`, err);
       return false;
     }
-  })();
-  return fontReady;
+  })());
+  return fontReady.get(family);
 }
 
 let DiceSystemClass;
@@ -105,15 +113,19 @@ async function addSystem(d3d, skin) {
   if (DiceSystem) {
     const system = new DiceSystem(id, name, "default", DSN_CATEGORY);
     system.includeRoles?.(HIDDEN_ROLE);
+    // the pixel dice: DSN's light turned into the skin's few inks (scripts/pixel.js)
+    if (skin.look?.pixel && !registerPixel(system, skin)) console.warn(`${MODULE_ID} | this Dice So Nice has no shader callbacks: ${skin.id} keeps smooth light`);
     d3d.addSystem(system, "default");
   } else {
     d3d.addSystem({ id, name, group: DSN_CATEGORY }, "default");
   }
   const look = skin.look;
+  const font = fontOf(look);
   for (const [type, { labels, fontScale }] of Object.entries(DICE)) {
     const art = faceArt(skin, type);
     const preset = {
-      type, labels, system: id, colorset: colorsetName(skin), font: FONT_FAMILY, fontScale,
+      type, labels, system: id, colorset: colorsetName(skin), font,
+      fontScale: look.fontScale?.[type] ?? look.fontScale?.default ?? fontScale,
       backgrounds: art,
       // DSN only registers background bump/emissive maps when the preset has its own
       // list of the same length; empty entries mean "no image, draw the number".
@@ -141,7 +153,7 @@ export async function registerSkin(skin) {
   const look = skin.look;
   const key = `${name}|${skin.colors.light}|${skin.colors.dark}|${skin.colors.number}|${JSON.stringify(skin.textures)}|${JSON.stringify(skin.bump)}|${!!look}`;
   if (registered.has(key)) return name;
-  if (look) await ensureFont();
+  if (look) await ensureFont(fontOf(look));
 
   const tex = textureName(skin);
   try {
@@ -159,7 +171,7 @@ export async function registerSkin(skin) {
     edge: look?.edge ?? skin.colors.light,
     texture: tex,
     material: look?.material ?? skin.material,
-    font: look ? FONT_FAMILY : "Arial",
+    font: look ? fontOf(look) : "Arial",
     visibility: "hidden"
   }, "default");
   if (look) {
@@ -218,7 +230,7 @@ export async function wearSkin(skin, user = game.user) {
     edgeColor: look?.edge ?? skin.colors.light,
     texture: textureName(skin),
     material: look?.material ?? skin.material,
-    font: look ? FONT_FAMILY : (!appearance.global?.font || appearance.global.font === FONT_FAMILY ? "auto" : appearance.global.font)
+    font: look ? fontOf(look) : (!appearance.global?.font || OUR_FONTS.includes(appearance.global.font) ? "auto" : appearance.global.font)
   };
   await replaceAppearance(user, appearance);
   preload(skin);
@@ -241,7 +253,7 @@ export async function clearSkin(user = game.user) {
   const next = foundry.utils.deepClone(app);
   for (const k of ["colorset", "texture", "labelColor", "diceColor", "outlineColor", "edgeColor", "material"]) delete next.global[k];
   next.global.system = "standard";
-  if (next.global.font === FONT_FAMILY) delete next.global.font;
+  if (OUR_FONTS.includes(next.global.font)) delete next.global.font;
   await replaceAppearance(user, next);
   return true;
 }

@@ -1,5 +1,5 @@
 {
-  "_note": "Bundled skins. Colours and ids follow verket-club (checked against site 3.2.1 on 2026-12-27); the site answers GET /dice with owned/worn, the look lives here. Art: tools/paint (numpy + Pillow), 8 face variants per skin, 256 px. Font: Unbounded (OFL), digits only.",
+  "_note": "Bundled skins. Colours and ids follow verket-club (checked against site 3.2.46 on 2026-12-30); the site answers GET /dice with owned/worn, the look lives here. Art: tools/paint (numpy + Pillow), 8 face variants per skin (pixel dice: one tile per shape), 256 px. Fonts: Unbounded (OFL), digits only; VerketPixel for the pixel dice.",
   "dice": [
     {
       "id": "d-hull",
@@ -250,6 +250,118 @@
         "default": "modules/verket-dice/assets/skins/d-lot/d20/bump-0.webp"
       },
       "preview": "modules/verket-dice/assets/skins/d-lot/preview.webp"
+    },
+    {
+      "id": "d-pixel",
+      "name": {
+        "ru": "Синий пиксель",
+        "en": "Blue Pixel",
+        "de": "Blauer Pixel"
+      },
+      "colors": {
+        "light": "#6890f0",
+        "dark": "#182058",
+        "number": "#f8f8f8"
+      },
+      "material": "plastic",
+      "pattern": "plain",
+      "look": {
+        "material": "plastic",
+        "edge": "#203890",
+        "outline": "#182058",
+        "variants": 1,
+        "glow": false,
+        "shapes": true,
+        "font": "pixel",
+        "fontScale": {
+          "d4": 0.8,
+          "d6": 1.125,
+          "default": 0.9
+        },
+        "pixel": {
+          "inks": [
+            "#141840",
+            "#203890",
+            "#3050b8",
+            "#4068e0",
+            "#6890f0",
+            "#98b8f8",
+            "#d0e0f8",
+            "#182058",
+            "#0c0c1c",
+            "#f8f8f8",
+            "#b8ccf8"
+          ],
+          "grid": {
+            "d4": 40,
+            "d6": 16,
+            "default": 20
+          }
+        }
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/d-pixel/d20/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/d-pixel/d20/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/d-pixel/preview.webp"
+    },
+    {
+      "id": "d-rose",
+      "name": {
+        "ru": "Малиновый пиксель",
+        "en": "Raspberry Pixel",
+        "de": "Himbeerroter Pixel"
+      },
+      "colors": {
+        "light": "#d8609a",
+        "dark": "#381024",
+        "number": "#f8f0f4"
+      },
+      "material": "plastic",
+      "pattern": "plain",
+      "look": {
+        "material": "plastic",
+        "edge": "#541832",
+        "outline": "#381024",
+        "variants": 1,
+        "glow": false,
+        "shapes": true,
+        "font": "pixel",
+        "fontScale": {
+          "d4": 0.8,
+          "d6": 1.125,
+          "default": 0.9
+        },
+        "pixel": {
+          "inks": [
+            "#28101c",
+            "#541832",
+            "#8a2a58",
+            "#c94079",
+            "#d8609a",
+            "#e080a8",
+            "#f4cede",
+            "#381024",
+            "#0c0a10",
+            "#f8f0f4",
+            "#f0b8cc"
+          ],
+          "grid": {
+            "d4": 40,
+            "d6": 16,
+            "default": 20
+          }
+        }
+      },
+      "textures": {
+        "default": "modules/verket-dice/assets/skins/d-rose/d20/face-0.webp"
+      },
+      "bump": {
+        "default": "modules/verket-dice/assets/skins/d-rose/d20/bump-0.webp"
+      },
+      "preview": "modules/verket-dice/assets/skins/d-rose/preview.webp"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { MODULE_ID, DEFAULT_API } from "./const.js";
+import { MODULE_ID, DEFAULT_API, LEGACY_API } from "./const.js";
 import { parseDiceResponse } from "./catalog.js";
 
 /** Error with the site's { error, message } fields. */
@@ -13,10 +13,14 @@ export class VerketError extends Error {
 
 const setting = key => game.settings.get(MODULE_ID, key);
 
-function baseUrl() {
-  const raw = String(setting("apiUrl") || DEFAULT_API).trim().replace(/\/+$/, "");
+/** The old address of the site counts as the new one: worlds that saved it keep working. */
+export function apiUrl(value) {
+  const raw = String(value || DEFAULT_API).trim().replace(/\/+$/, "");
+  if (LEGACY_API.includes(raw.toLowerCase())) return DEFAULT_API;
   return /^https:\/\//i.test(raw) ? raw : DEFAULT_API;
 }
+
+const baseUrl = () => apiUrl(setting("apiUrl"));
 
 export const hasKey = () => /^vk_/.test(String(setting("apiKey") || ""));
 

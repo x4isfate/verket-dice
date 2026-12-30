@@ -21,6 +21,26 @@ const imageUrl = v => (typeof v === "string" && /^(https:\/\/|data:image\/|modul
 const MATERIALS = ["plastic", "metal", "glass", "wood", "chrome", "pristine", "iridescent", "stone"];
 const PATTERNS = ["plain", "hull", "scale", "stars", "specks", "cracks"];
 
+const TYPES = ["d2", "d4", "d6", "d8", "d10", "d12", "d20", "d100", "default"];
+/** Per-type numbers within [lo, hi], or null. */
+function pickByType(raw, lo, hi, int = false) {
+  if (!raw || typeof raw !== "object") return null;
+  const out = {};
+  for (const t of TYPES) {
+    const v = Number(raw[t]);
+    if (Number.isFinite(v) && v >= lo && v <= hi) out[t] = int ? Math.trunc(v) : v;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+/** The pixel dice: their inks (light to dark does not matter) and squares per face tile. */
+function pickPixel(raw) {
+  if (!raw || typeof raw !== "object" || !Array.isArray(raw.inks)) return null;
+  const inks = raw.inks.map(c => hex(c, null)).filter(Boolean).slice(0, 16);
+  if (inks.length < 2) return null;
+  return { inks, grid: pickByType(raw.grid, 4, 64, true) ?? { default: 20 } };
+}
+
 /** Look of a bundled skin: material, edge and outline colours, face art variants, glow. */
 function pickLook(raw) {
   if (!raw || typeof raw !== "object") return null;
@@ -38,6 +58,10 @@ function pickLook(raw) {
     // number colour of the bundled art, when it differs from the site's palette
     number: hex(raw.number, null),
     twenty: EFFECTS.includes(raw.twenty) ? raw.twenty : null,
+    // "pixel": the square digits of the pixel dice, with their own sizes per die type
+    font: raw.font === "pixel" ? "pixel" : null,
+    fontScale: pickByType(raw.fontScale, 0.2, 2),
+    pixel: pickPixel(raw.pixel),
     emissive: hex(raw.emissive, null),
     emissiveIntensity: Number.isFinite(intensity) ? Math.max(0, Math.min(3, intensity)) : 1
   };

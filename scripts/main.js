@@ -1,4 +1,4 @@
-import { MODULE_ID, DEFAULT_API, FONT_FAMILY, FONT_FILE } from "./const.js";
+import { MODULE_ID, DEFAULT_API, LEGACY_API, FONT_FAMILY, FONT_FILE, PIXEL_FONT_FAMILY, PIXEL_FONT_FILE } from "./const.js";
 import { loadCatalog, catalogSkins, normalizeSkin } from "./catalog.js";
 import * as client from "./client.js";
 import { textureUrl, bumpUrl, drawTexture, previewSvg } from "./texture.js";
@@ -287,6 +287,7 @@ Hooks.once("init", () => {
   });
   // The dice font, so Foundry and Dice So Nice see it as an available family.
   CONFIG.fontDefinitions[FONT_FAMILY] = { editor: false, fonts: [{ urls: [FONT_FILE], weight: 400 }] };
+  CONFIG.fontDefinitions[PIXEL_FONT_FAMILY] = { editor: false, fonts: [{ urls: [PIXEL_FONT_FILE], weight: 400 }] };
   game.modules.get(MODULE_ID).api = api;
 });
 
@@ -304,7 +305,16 @@ Hooks.once("diceSoNiceReady", async d3d => {
   await twenty;
 });
 
+/** The site moved to verket.club (0.6.0): a world that saved the old address gets the new one. The key stays. */
+async function moveApiUrl() {
+  if (!game.user.isGM) return;
+  const saved = String(game.settings.get(MODULE_ID, "apiUrl") || "").trim().replace(/\/+$/, "").toLowerCase();
+  if (!LEGACY_API.includes(saved)) return;
+  try { await game.settings.set(MODULE_ID, "apiUrl", DEFAULT_API); } catch (err) { console.warn(`${MODULE_ID} | apiUrl`, err); }
+}
+
 Hooks.once("ready", async () => {
+  moveApiUrl();
   await catalog();
   await listDice();
   Hooks.callAll(`${MODULE_ID}.ready`, api);
